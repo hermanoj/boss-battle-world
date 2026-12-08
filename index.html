@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101225">
+<title>Boss Battle World</title>
+<style>
+:root{color-scheme:dark;--bg:#101225;--panel:#1a1d37;--line:#343957;--text:#f4f4ff;--muted:#a9aec9;--gold:#ffd166;--cyan:#69e5ff;--pink:#ff5f91}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#34345f 0,#171832 44%,#101225 78%);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.shell{max-width:1100px;margin:auto;padding:20px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.brand{font-size:clamp(22px,4vw,34px);font-weight:900;letter-spacing:.02em}.brand span{color:var(--gold)}.wallet{padding:9px 14px;border:1px solid #69592f;border-radius:999px;background:#28233a;color:var(--gold);font-weight:800}.panel{background:linear-gradient(145deg,rgba(31,35,65,.96),rgba(22,25,48,.96));border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 50px #05061177}.view{display:none}.view.active{display:block}.intro{padding:24px;margin-bottom:16px}.intro h1{margin:0 0 5px;font-size:clamp(25px,4vw,38px)}.intro p{margin:0;color:var(--muted)}.boss-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.boss-card{position:relative;text-align:left;overflow:hidden;padding:0;border:1px solid var(--line);border-radius:16px;background:#171a32;transition:transform .16s,border-color .16s,opacity .16s}.boss-card:not(:disabled):hover{transform:translateY(-3px);border-color:#888bb8}.boss-card:disabled{cursor:not-allowed;opacity:.63;filter:saturate(.6)}.boss-art{height:114px;display:grid;place-items:center;font-size:60px;background:radial-gradient(circle at 50% 70%,var(--glow),transparent 68%),linear-gradient(135deg,#242643,#171a32)}.boss-info{padding:13px 15px 15px}.boss-info h2{margin:0 0 3px;font-size:19px}.boss-info p{margin:0;color:var(--muted);font-size:13px;min-height:38px}.boss-meta{display:flex;justify-content:space-between;gap:8px;margin-top:12px;color:#d9dbf2;font-size:12px;font-weight:700}.difficulty{color:var(--gold)}.lock{position:absolute;top:10px;right:10px;background:#111426dd;border:1px solid #ffffff27;padding:5px 9px;border-radius:99px;font-size:12px}.help{margin-top:16px;padding:15px 18px;color:var(--muted);font-size:14px}.help strong{color:var(--text)}.game-panel{padding:14px}.game-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.game-title{font-weight:850;font-size:18px}.small-btn,.primary-btn{border:1px solid var(--line);background:#292d4e;border-radius:10px;padding:9px 13px;font-weight:750}.small-btn:hover,.primary-btn:hover{background:#383d67}.arena-wrap{position:relative;overflow:hidden;border:1px solid #424669;border-radius:13px;background:#11152b}.arena{display:block;width:100%;height:auto;aspect-ratio:16/9}.hud{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:start;padding:13px 4px 2px}.health-box{min-width:0}.health-label{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:13px;font-weight:800}.bar{height:13px;background:#0c0e1d;border:1px solid #454965;border-radius:99px;overflow:hidden}.fill{height:100%;width:100%;transition:width .12s;background:linear-gradient(90deg,#35d487,#8fffaf)}.fill.boss{background:linear-gradient(90deg,#ff456d,#ff9e61)}.super-box{text-align:center;width:120px}.super-box .bar{margin-top:5px}.super-fill{height:100%;width:0;background:linear-gradient(90deg,#69e5ff,#c685ff);transition:width .12s}.super-label{font-size:12px;font-weight:800}.controls{color:var(--muted);text-align:center;font-size:13px;padding:12px 4px 2px}.message{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;background:#090b19c9}.message.show{display:flex}.message-card{max-width:420px;padding:24px;border:1px solid #ffffff38;border-radius:18px;background:#1a1d37;box-shadow:0 10px 40px #0008}.message h2{font-size:32px;margin:0 0 5px}.message p{color:var(--muted);margin:0 0 16px}.button-row{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}.primary-btn{background:linear-gradient(135deg,#5a51b6,#8f58bd);border:0}.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);padding:10px 16px;border:1px solid #ffffff30;border-radius:12px;background:#242846;opacity:0;pointer-events:none;transition:.2s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}footer{text-align:center;color:#777d9e;padding:22px 0 8px;font-size:12px}@media(max-width:720px){.shell{padding:12px}.boss-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.boss-art{height:88px;font-size:48px}.boss-info{padding:10px}.boss-info h2{font-size:16px}.boss-info p{font-size:12px;min-height:48px}.game-panel{padding:8px}.hud{gap:7px}.super-box{width:88px}.health-label{font-size:11px}.controls{font-size:11px}}@media(max-width:420px){.boss-grid{grid-template-columns:1fr 1fr}.boss-info p{min-height:64px}.wallet{font-size:13px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar"><div class="brand">⚔ BOSS <span>BATTLE</span> WORLD</div><div class="wallet">🪙 <span id="coin-count">0</span></div></header>
+  <section id="select-view" class="view active">
+    <div class="intro panel"><h1>Välj din utmaning</h1><p>Sex bossar. Sex strider. Bli starkare för varje seger.</p></div>
+    <div id="boss-grid" class="boss-grid"></div>
+    <div class="help panel"><strong>Så spelar du:</strong> A/D eller ←/→ för att röra dig · W/↑/Mellanslag för att hoppa · J för att skjuta · Shift för dash · K för superattack. Träffa bossen för att ladda din super!</div>
+  </section>
+  <section id="game-view" class="view">
+    <div class="game-panel panel">
+      <div class="game-head"><div class="game-title" id="fight-title">Bosskamp</div><button id="back-btn" class="small-btn">← Till världskartan</button></div>
+      <div class="arena-wrap">
+        <canvas id="arena" class="arena" width="960" height="540" aria-label="Bossfightens spelplan"></canvas>
+        <div id="message" class="message"><div class="message-card"><h2 id="message-title"></h2><p id="message-text"></p><div class="button-row"><button id="replay-btn" class="primary-btn">Spela igen</button><button id="map-btn" class="small-btn">Till världskartan</button></div></div></div>
+      </div>
+      <div class="hud">
+        <div class="health-box"><div class="health-label"><span>🧑 Du</span><span id="player-hp-text">100 / 100</span></div><div class="bar"><div id="player-hp" class="fill"></div></div></div>
+        <div class="super-box"><div class="super-label">⚡ SUPER <span id="super-text">0%</span></div><div class="bar"><div id="super-fill" class="super-fill"></div></div></div>
+        <div class="health-box"><div class="health-label"><span id="boss-label">Boss</span><span id="boss-hp-text">100 / 100</span></div><div class="bar"><div id="boss-hp" class="fill boss"></div></div></div>
+      </div>
+      <div class="controls">Rör dig: <b>A/D</b> eller <b>←/→</b> · Hoppa: <b>W/↑/Space</b> · Skjut: <b>J</b> · Dash: <b>Shift</b> · Super: <b>K</b></div>
+    </div>
+  </section>
+  <footer>Boss Battle World · Dina framsteg sparas automatiskt i den här webbläsaren.</footer>
+</main>
+<div id="toast" class="toast"></div>
+<script>
+(() => {
+'use strict';
+const bosses = [
+ {name:'Slimekungen',emoji:'🟢',difficulty:'Lätt',rank:1,hp:120,speed:1.6,reward:20,color:'#62e58b',unlock:0,desc:'En studsande nybörjarboss. Se upp för slemkulorna!'},
+ {name:'Flamdraken',emoji:'🐉',difficulty:'Lätt',rank:2,hp:170,speed:2.1,reward:30,color:'#ff704d',unlock:20,desc:'Eldsprutande drake som rusar genom arenan.'},
+ {name:'Isdrottningen',emoji:'👑',difficulty:'Medel',rank:3,hp:215,speed:2.5,reward:40,color:'#78d9ff',unlock:50,desc:'Hennes iskristaller täcker nästan hela arenan.'},
+ {name:'Skuggvargen',emoji:'🐺',difficulty:'Medel',rank:4,hp:260,speed:3.0,reward:50,color:'#b38aff',unlock:90,desc:'Snabb, lurig och alltid redo att kasta sig fram.'},
+ {name:'Järngolemen',emoji:'🗿',difficulty:'Svår',rank:5,hp:330,speed:2.0,reward:65,color:'#d4a36a',unlock:140,desc:'En tung titan med kraftfulla markstötar.'},
+ {name:'Kosmiska besten',emoji:'🐙',difficulty:'Mästare',rank:6,hp:420,speed:3.2,reward:100,color:'#ff5fa2',unlock:205,desc:'Den ultimata utmaningen. Överlev dess kosmiska salvor!'}
+];
+const $ = id => document.getElementById(id);
+const grid=$('boss-grid'), canvas=$('arena'), ctx=canvas.getContext('2d');
+let coins=Number(localStorage.getItem('bbw-coins')||0); if(!Number.isFinite(coins)) coins=0;
+let defeated=JSON.parse(localStorage.getItem('bbw-defeated')||'[]'); if(!Array.isArray(defeated)) defeated=[];
+let state=null, raf=0, keys={}, last=0, toastTimer;
+function save(){localStorage.setItem('bbw-coins',String(coins));localStorage.setItem('bbw-defeated',JSON.stringify(defeated));updateCoins();}
+function updateCoins(){$('coin-count').textContent=coins;}
+function renderGrid(){grid.innerHTML='';bosses.forEach((b,i)=>{const unlocked=i===0||coins>=b.unlock||defeated.includes(i);const card=document.createElement('button');card.className='boss-card';card.disabled=!unlocked;card.style.setProperty('--glow',b.color+'55');card.innerHTML=`${unlocked?'':`<span class="lock">🔒 ${b.unlock} mynt</span>`}<div class="boss-art">${b.emoji}</div><div class="boss-info"><h2>${b.name}</h2><p>${b.desc}</p><div class="boss-meta"><span class="difficulty">${'★'.repeat(b.rank)} ${b.difficulty}</span><span>🪙 ${b.reward}</span></div></div>`;card.addEventListener('click',()=>startFight(i));grid.appendChild(card);});}
+function showToast(text){const t=$('toast');t.textContent=text;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2100);}
+function switchView(view){$('select-view').classList.toggle('active',view==='select');$('game-view').classList.toggle('active',view==='game');}
+function startFight(index){const b=bosses[index];state={index,boss:b,time:0,done:false,player:{x:165,y:420,vx:0,vy:0,w:34,h:48,hp:100,maxHp:100,face:1,onGround:true,invuln:0,dash:0,shot:0,super:0},enemy:{x:740,y:405,w:96,h:100,hp:b.hp,maxHp:b.hp,face:-1,attack:1.2,flash:0},shots:[],particles:[],shake:0};$('fight-title').textContent=`${b.emoji} ${b.name} · ${b.difficulty}`;$('boss-label').textContent=b.name;$('message').classList.remove('show');switchView('game');keys={};updateHud();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
+function updateHud(){if(!state)return;const p=state.player,e=state.enemy;$('player-hp').style.width=`${Math.max(0,p.hp/p.maxHp*100)}%`;$('player-hp-text').textContent=`${Math.ceil(p.hp)} / ${p.maxHp}`;$('boss-hp').style.width=`${Math.max(0,e.hp/e.maxHp*100)}%`;$('boss-hp-text').textContent=`${Math.ceil(e.hp)} / ${e.maxHp}`;$('super-fill').style.width=`${p.super}%`;$('super-text').textContent=`${Math.floor(p.super)}%`;}
+function fire(){const p=state.player;if(p.shot>0||state.done)return;p.shot=.27;state.shots.push({x:p.x+p.face*22,y:p.y-20,vx:p.face*510,vy:-15,r:7,owner:'player',life:2});}
+function dash(){const p=state.player;if(p.dash>0||state.done)return;p.dash=.35;p.invuln=.38;p.vx=p.face*680;p.vy=0;for(let i=0;i<8;i++)state.particles.push({x:p.x,y:p.y-20,vx:-p.face*(50+Math.random()*180),vy:(Math.random()-.5)*140,life:.25,color:'#69e5ff',r:4});}
+function superAttack(){const p=state.player;if(p.super<100||state.done){if(p.super<100)showToast('Superattacken är inte laddad än!');return;}p.super=0;const b=state.boss;state.enemy.hp=Math.max(0,state.enemy.hp-Math.round(b.hp*.24));state.enemy.flash=.35;state.shake=12;for(let i=0;i<36;i++){const a=Math.PI*2*i/36;state.particles.push({x:state.enemy.x,y:state.enemy.y-45,vx:Math.cos(a)*(90+Math.random()*240),vy:Math.sin(a)*(90+Math.random()*240),life:.65,color:i%2?'#8cf4ff':'#cc8aff',r:4+Math.random()*5});}showToast('⚡ SUPERATTACK!');updateHud();if(state.enemy.hp<=0)finish(true);}
+function keydown(e){const k=e.key.toLowerCase();if([' ','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(k))e.preventDefault();keys[k]=true;if(!state||state.done)return;if(k==='j')fire();if(k==='shift')dash();if(k==='k')superAttack();if((k===' '||k==='w'||k==='arrowup')&&state.player.onGround){state.player.vy=-570;state.player.onGround=false;}}
+function keyup(e){keys[e.key.toLowerCase()]=false;}
+window.addEventListener('keydown',keydown);window.addEventListener('keyup',keyup);window.addEventListener('blur',()=>keys={});
+function bossAttack(){const e=state.enemy,p=state.player,b=state.boss;const pattern=(b.rank+Math.floor(state.time/5))%3;
+ if(pattern===0){const count=b.rank>=5?3:1;for(let i=0;i<count;i++){const dx=p.x-e.x,dy=(p.y-25)-(e.y-42);const len=Math.hypot(dx,dy)||1;state.shots.push({x:e.x,y:e.y-45,vx:dx/len*(210+b.rank*20),vy:dy/len*(210+b.rank*20),r:10+Math.min(b.rank,3),owner:'boss',life:4,color:b.color});}}
+ else if(pattern===1){const n= b.rank>3?5:3;for(let i=0;i<n;i++){state.shots.push({x:e.x+(i-(n-1)/2)*28,y:515,vx:(p.x-e.x)*.18,vy:-340-i*8,r:9,owner:'boss',life:2.7,color:b.color});}}
+ else {const dir=Math.sign(p.x-e.x)||-1;state.shots.push({x:e.x,y:e.y-32,vx:dir*(330+b.rank*26),vy:0,r:17,owner:'boss',life:2.5,color:b.color});}
+}
+function hitPlayer(p){if(p.invuln>0)return;p.hp-=12+state.boss.rank*1.7;p.invuln=.78;state.shake=7;for(let i=0;i<10;i++)state.particles.push({x:p.x,y:p.y-20,vx:(Math.random()-.5)*230,vy:(Math.random()-.5)*230,life:.4,color:'#ff5877',r:4});if(p.hp<=0){p.hp=0;finish(false);}}
+function loop(now){if(!state)return;const dt=Math.min(.033,(now-last)/1000);last=now;if(!state.done)update(dt);draw();updateHud();if(!state.done)raf=requestAnimationFrame(loop);}
+function update(dt){const s=state,p=s.player,e=s.enemy,b=s.boss;s.time+=dt;p.shot=Math.max(0,p.shot-dt);p.invuln=Math.max(0,p.invuln-dt);p.dash=Math.max(0,p.dash-dt);e.flash=Math.max(0,e.flash-dt);s.shake=Math.max(0,s.shake-dt*28);
+ const moving=keys['a']||keys['arrowleft']?-1:keys['d']||keys['arrowright']?1:0;if(p.dash<=0){p.vx=moving*255;if(moving)p.face=moving;}else p.vx=p.face*680;
+ if(keys['j'])fire();if(keys['k']&&p.super>=100)superAttack();if(keys['shift'])dash();
+ p.x+=p.vx*dt;p.vy+=850*dt;p.y+=p.vy*dt;if(p.y>=420){p.y=420;p.vy=0;p.onGround=true;}p.x=Math.max(24,Math.min(936,p.x));
+ e.face=p.x<e.x?-1:1;e.x=480+Math.sin(s.time*(.75+b.rank*.08))*Math.min(245,110+b.rank*24);e.y=405+Math.sin(s.time*2.1)*12;e.attack-=dt;if(e.attack<=0){bossAttack();e.attack=Math.max(.56,1.55-b.rank*.13)+(Math.random()*.32);}
+ for(let i=s.shots.length-1;i>=0;i--){const q=s.shots[i];q.x+=q.vx*dt;q.y+=q.vy*dt;q.life-=dt;if(q.owner==='player'){if(Math.abs(q.x-e.x)<e.w*.53+q.r&&Math.abs(q.y-(e.y-46))<e.h*.5+q.r){e.hp-=10;e.flash=.1;p.super=Math.min(100,p.super+9);s.shake=2;for(let n=0;n<5;n++)s.particles.push({x:q.x,y:q.y,vx:(Math.random()-.5)*150,vy:(Math.random()-.5)*150,life:.3,color:b.color,r:3+Math.random()*3});s.shots.splice(i,1);if(e.hp<=0){e.hp=0;finish(true);return;}continue;}}
+ else if(Math.abs(q.x-p.x)<p.w*.55+q.r&&Math.abs(q.y-(p.y-23))<p.h*.52+q.r){hitPlayer(p);s.shots.splice(i,1);if(p.hp<=0)return;continue;}
+ if(q.life<=0||q.x< -40||q.x>1000||q.y< -50||q.y>590)s.shots.splice(i,1);}
+ for(let i=s.particles.length-1;i>=0;i--){const a=s.particles[i];a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=180*dt;a.life-=dt;if(a.life<=0)s.particles.splice(i,1);}
+}
+function roundRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);}
+function draw(){const s=state;if(!s)return;ctx.save();if(s.shake>0)ctx.translate((Math.random()-.5)*s.shake,(Math.random()-.5)*s.shake);const g=ctx.createLinearGradient(0,0,0,540);g.addColorStop(0,'#1c2041');g.addColorStop(.68,'#28274a');g.addColorStop(1,'#3b3155');ctx.fillStyle=g;ctx.fillRect(0,0,960,540);
+ // stars and distant silhouettes
+ for(let i=0;i<55;i++){const x=(i*173)%960,y=(i*71)%300;ctx.fillStyle=`rgba(210,220,255,${.2+((i%5)*.1)})`;ctx.fillRect(x,y,2,2);}ctx.fillStyle='#252743';for(let i=0;i<9;i++){const x=i*125-30;ctx.beginPath();ctx.moveTo(x,398);ctx.lineTo(x+45,230+(i%3)*26);ctx.lineTo(x+100,398);ctx.fill();}ctx.fillStyle='#171a31';ctx.fillRect(0,466,960,74);ctx.fillStyle='#5e5372';ctx.fillRect(0,465,960,5);ctx.fillStyle='#4b4568';for(let x=0;x<960;x+=48)ctx.fillRect(x,488,2,52);
+ const e=s.enemy,b=s.boss,p=s.player;
+ // boss shadow and body
+ ctx.fillStyle='#10122577';ctx.beginPath();ctx.ellipse(e.x,468,68,12,0,0,Math.PI*2);ctx.fill();ctx.save();ctx.translate(e.x,e.y-48);ctx.fillStyle=e.flash?'#ffffff':b.color;ctx.strokeStyle='#17152c';ctx.lineWidth=6;
+ if(b.rank===1){ctx.beginPath();ctx.ellipse(0,6,47,38+Math.sin(s.time*7)*4,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#13233a';ctx.beginPath();ctx.arc(-14,0,4,0,Math.PI*2);ctx.arc(14,0,4,0,Math.PI*2);ctx.fill();}
+ else if(b.rank===2){ctx.beginPath();ctx.moveTo(-44,35);ctx.quadraticCurveTo(-56,-10,-20,-35);ctx.lineTo(-34,-63);ctx.lineTo(-5,-46);ctx.quadraticCurveTo(25,-60,42,-25);ctx.lineTo(58,-42);ctx.lineTo(58,-2);ctx.quadraticCurveTo(61,32,28,40);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#fff4c2';ctx.beginPath();ctx.arc(15,-13,5,0,7);ctx.fill();}
+ else if(b.rank===3){ctx.beginPath();ctx.moveTo(-38,32);ctx.lineTo(-32,-26);ctx.lineTo(-13,-51);ctx.lineTo(0,-37);ctx.lineTo(14,-55);ctx.lineTo(35,-25);ctx.lineTo(43,32);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.fillRect(-21,-7,8,7);ctx.fillRect(14,-7,8,7);}
+ else if(b.rank===4){ctx.beginPath();ctx.moveTo(-42,30);ctx.lineTo(-51,-24);ctx.lineTo(-24,-17);ctx.lineTo(-7,-47);ctx.lineTo(11,-22);ctx.lineTo(44,-40);ctx.lineTo(39,26);ctx.lineTo(15,43);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.fillRect(-22,-7,9,5);ctx.fillRect(14,-7,9,5);}
+ else if(b.rank===5){roundRect(ctx,-42,-48,84,86,17);ctx.fill();ctx.stroke();ctx.fillStyle='#ffe2a8';ctx.fillRect(-23,-19,11,8);ctx.fillRect(12,-19,11,8);ctx.fillStyle=b.color;ctx.fillRect(-57,-10,17,42);ctx.fillRect(40,-10,17,42);}
+ else{ctx.beginPath();ctx.ellipse(0,2,48,40,0,0,Math.PI*2);ctx.fill();ctx.stroke();for(let i=0;i<5;i++){ctx.strokeStyle=b.color;ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(-32+i*16,22);ctx.quadraticCurveTo(-45+i*22,65,-38+i*18,82);ctx.stroke();}ctx.fillStyle='#17152c';ctx.beginPath();ctx.ellipse(0,1,25,17,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-10,-2,4,0,7);ctx.arc(10,-2,4,0,7);ctx.fill();}
+ ctx.restore();
+ // player shadow and character
+ ctx.fillStyle='#10122577';ctx.beginPath();ctx.ellipse(p.x,468,25,7,0,0,7);ctx.fill();ctx.save();ctx.translate(p.x,p.y);if(p.face<0)ctx.scale(-1,1);ctx.globalAlpha=p.invuln>0&&Math.floor(s.time*18)%2===0?.35:1;ctx.fillStyle='#69e5ff';roundRect(ctx,-15,-46,30,31,9);ctx.fill();ctx.fillStyle='#f0c5a5';ctx.beginPath();ctx.arc(0,-54,13,0,7);ctx.fill();ctx.fillStyle='#293456';ctx.fillRect(-13,-62,26,8);ctx.fillStyle='#fff';ctx.fillRect(4,-55,4,4);ctx.fillStyle='#ed6a89';ctx.fillRect(-14,-18,11,18);ctx.fillRect(4,-18,11,18);ctx.strokeStyle='#b9f5ff';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(12,-29);ctx.lineTo(26,-22);ctx.stroke();ctx.restore();
+ for(const q of s.shots){ctx.fillStyle=q.color||'#8df2ff';ctx.shadowColor=q.color||'#8df2ff';ctx.shadowBlur=14;ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,7);ctx.fill();ctx.shadowBlur=0;}
+ for(const a of s.particles){ctx.globalAlpha=Math.max(0,a.life*2);ctx.fillStyle=a.color;ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,7);ctx.fill();}ctx.globalAlpha=1;
+ // ground-level fight hint
+ ctx.fillStyle='#ffffff65';ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillText('Undvik bossens attacker och hitta öppningen!',480,520);ctx.restore();}
+function finish(win){if(!state||state.done)return;state.done=true;cancelAnimationFrame(raf);if(win){const i=state.index,b=state.boss;if(!defeated.includes(i)){coins+=b.reward;defeated.push(i);save();}else{coins+=Math.ceil(b.reward/4);save();} $('message-title').textContent='🏆 Seger!';$('message-text').textContent=`Du besegrade ${b.name}! ${defeated.includes(i)?`Du fick ${defeated.length===1?'':'även '}mynt för segern.`:''} ${i<5&&!defeated.includes(i+1)?`Nästa boss låses upp vid ${bosses[i+1].unlock} mynt.`:''}`;}else{$('message-title').textContent='💥 Du föll i striden';$('message-text').textContent='Ta ett andetag, ladda om och försök igen. Du klarar det!';} $('message').classList.add('show');updateHud();}
+$('back-btn').addEventListener('click',()=>{cancelAnimationFrame(raf);state=null;switchView('select');renderGrid();});$('map-btn').addEventListener('click',()=>{state=null;switchView('select');$('message').classList.remove('show');renderGrid();});$('replay-btn').addEventListener('click',()=>{if(state)startFight(state.index);});
+updateCoins();renderGrid();
+})();
+</script>
+</body>
+</html>
